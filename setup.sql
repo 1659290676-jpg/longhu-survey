@@ -22,10 +22,14 @@ create policy lh_read on public.lh_answers for select to authenticated using (ex
 drop policy if exists lh_delete on public.lh_answers;
 create policy lh_delete on public.lh_answers for delete to authenticated using (exists(select 1 from public.lh_admins where user_id=(select auth.uid())));
 
-create or replace function public.lh_submit(p_data jsonb,p_channel text)
+create schema if not exists lh_private;
+revoke all on schema lh_private from public, anon, authenticated;
+grant usage on schema lh_private to anon;
+create or replace function lh_private.lh_submit(p_data jsonb,p_channel text)
 returns boolean language plpgsql security definer set search_path='' as $$
 declare k uuid;
 begin
+ if auth.uid() is not null or (auth.jwt()->>'role') is distinct from 'anon' then raise exception 'anonymous submit only'; end if;
  if (p_channel in ('guest','team') and jsonb_typeof(p_data)='object'
     and octet_length(p_data::text) between 100 and 2000000
     and p_data->'trial'='false'::jsonb and jsonb_typeof(p_data->'end')='string'
@@ -44,6 +48,13 @@ begin
  then raise exception 'submission conflict'; end if;
  return true;
 end $$;
+revoke all on function lh_private.lh_submit(jsonb,text) from public,anon,authenticated;
+grant execute on function lh_private.lh_submit(jsonb,text) to anon;
+
+create or replace function public.lh_submit(p_data jsonb,p_channel text)
+returns boolean language sql security invoker set search_path='' as $$
+ select lh_private.lh_submit(p_data,p_channel)
+$$;
 revoke all on function public.lh_submit(jsonb,text) from public,anon,authenticated;
 grant execute on function public.lh_submit(jsonb,text) to anon;
 notify pgrst,'reload schema';
