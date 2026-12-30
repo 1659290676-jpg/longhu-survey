@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>行迹 · 龙湖古寨数据管理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#153a34;font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,.pick,select,input,textarea{min-height:46px;padding:10px 16px;border:1px solid #cbd6cc;border-radius:10px;background:white}button,.pick{cursor:pointer;touch-action:manipulation;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,.pick:hover{background:#e5eee7}button:disabled{opacity:.42;cursor:default}input,textarea{width:100%;display:block;min-width:0}textarea{resize:vertical}button.primary,.on,.primary:hover,button.on:hover{background:#11594e;border-color:#11594e;color:white}button.primary:hover{background:#17493f}.ghost{border:none;background:none;padding:7px 10px}.red{color:#a03920}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #da944a;outline-offset:1px}[hidden]{display:none!important}.row,nav,footer,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}header{background:#fffef9;border-bottom:1px solid #dfe3da}header>div,main{max-width:1120px;padding:13px 28px;margin:auto}main{padding-top:28px;padding-bottom:70px}header b{font-size:21px;letter-spacing:2px}.muted,small{font-size:14px;color:#577268}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.28;letter-spacing:.03em}h2{font-size:23px;margin:6px 0 15px}h3{font-size:18px;margin:12px 0}article,.card{border-radius:18px;background:#fffefa;border:1px solid #dce2d7;padding:24px}article{max-width:815px;margin:0 auto 18px}.tag{font-weight:650;font-size:14px;color:#26725c;letter-spacing:.06em}.hero{position:relative;overflow:hidden;border-radius:20px;background:#103d37;color:#fffef5;padding:34px 32px}.hero svg{position:absolute;height:100%;right:0;top:0;width:58%}.hero>div{position:relative}.hero p{margin:10px 0 23px;color:#d5e7db}.hero button{background:#ffdf9c;color:#243f33;padding:12px 25px;border:0}.hero .tag{color:#aaccba;display:block;margin-bottom:12px}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:18px 0}.stats{display:flex;justify-content:space-between;gap:8px;padding:15px 0 20px}.stats b{font:600 32px/1.45 system-ui;display:block}.note{font-size:14px;background:#e8efe7;color:#385a50;padding:12px 16px;border-radius:10px;margin:14px 0}.warn{background:#fff0d6;color:#89431d}.hr{height:1px;background:#e0e5dc;margin:17px 0}.field{margin:19px 0}.field>label:first-child,.legend{display:block;font-weight:600;margin-bottom:8px}.opt{padding:10px 15px;border:1px solid #cbd6cc;border-radius:10px;cursor:pointer;background:white;min-height:46px;display:inline-flex;align-items:center;gap:8px}.opt:has(:checked){background:#e0f0e5;border-color:#478d74}.opt input{width:18px;height:18px;min-height:0;margin:0;accent-color:#15725e}.steps{display:flex;gap:5px;max-width:815px;margin:0 auto 20px}.steps span{flex:1;font-size:14px;color:#6b8079;border-top:4px solid #dee4dc;padding-top:7px}.steps .active{border-color:#1c7164;color:#164e43;font-weight:650}.steps .done{border-color:#8eafa1}.listrow{display:flex;gap:8px;align-items:center;margin:10px 0}.bubble{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:#dfede6;color:#1b6453;font-size:15px;font-weight:600}.big{font-size:21px;font-weight:600}.archive{padding:14px 0;border-top:1px solid #dee5dd}.pill{padding:4px 11px;background:#e9efe5;border-radius:100px;font-size:14px}.topmsg{padding:8px;text-align:center;background:#ffedc8;color:#7a3310}.bottom{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.logo{width:39px;height:39px}#zone{background:#dde6de;height:50vh;height:clamp(290px,49dvh,780px);border:1px solid #c5d5c7;border-radius:13px;overflow:hidden;margin:10px 0}canvas{width:100%;height:100%;touch-action:none;display:block;user-select:none;-webkit-touch-callout:none}#tools button:before{content:'';display:block;background:var(--ink);height:12px;width:12px;border-radius:20px}#num{display:inline-block;width:68px;padding:8px}#draw button{padding:8px 12px}#draw{margin:auto;max-width:1060px}#tip{margin-top:9px}#notice{font-size:14px;color:#884816;max-width:815px;margin:10px auto}#draw footer{justify-content:space-between}.shrink{max-width:815px;margin:auto}.field small{display:block;margin-top:3px}summary{cursor:pointer;padding:9px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.card small{display:block}.card .row{margin-top:13px}@media(max-width:740px){main,header>div{padding:14px}.hero{padding:22px}.hero svg{width:66%;opacity:.39;right:-12%}.grid{grid-template-columns:1fr}article,.card{padding:17px}.row,nav{gap:7px}.steps span,small{font-size:13px}header .muted{display:none}.big{font-size:19px}.hero p{max-width:80%}button,.pick{padding:10px 12px}.stats b{font-size:27px}.hero>div{max-width:95%}.opt{padding:10px 12px}}
+.steps .nextShort{flex:1;background:transparent;color:#145c50;border:0;border-top:4px solid #81b9a7;padding:7px 0 0;font-size:14px;text-align:left;border-radius:0;min-height:0;align-self:stretch}.steps .nextShort:active{background:#e2eee8}.hero .outline{background:#ffffff14;color:white;border:1px solid #aacdc4}.hero .row{margin:0}.entry{padding:14px 0;border-top:1px solid #dfe5dc;overflow-wrap:anywhere}.entry strong{font-size:18px}.section{margin:14px 0;padding:16px;border:1px solid #d4dfd6;border-radius:14px;background:#fafbf6}select{max-width:100%}.status{font-size:13px;color:#427763;text-align:center;padding:5px}.field .row{margin-top:7px}.steps span{overflow-wrap:anywhere}.mapbox{height:clamp(355px,57dvh,830px);border:1px solid #c8d6cd;overflow:hidden;border-radius:12px;background:#dce5de;position:relative;margin:10px 0}.mapbox canvas{position:absolute;inset:0}.mapbox:fullscreen{height:100vh;background:#dde6de}.palette button{padding:8px 13px}.palette{margin:8px 0}.line{display:flex;align-items:center;gap:8px;margin:9px 0}.line input{flex:1}.line button{padding:6px}.cards{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.cards button{max-width:100%;overflow-wrap:anywhere}.small{font-size:14px}.read{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}h2,h3,p{overflow-wrap:anywhere}.wide{max-width:none}.wide .row{margin-top:8px}.wide .field{margin:12px 0}.wide select{min-width:0}.hero svg{pointer-events:none}.mini{padding:6px 12px;min-height:38px}.warn{color:#994116}.card+.card{margin-top:16px}.grid .card{margin:0}#alert{position:sticky;top:0;z-index:10}a{color:#176757}button:focus-visible{outline:3px solid #efa848}#sync{min-height:28px}.bottom{border-top:1px solid #d6e1d7;padding-top:16px}@media(max-width:640px){.hero .row button{padding:10px 13px}.steps span{font-size:12px}.mapbox{height:55dvh}.wide{padding:10px}main{padding:10px}.hero h1{font-size:26px}header>div{padding:9px}.opt{padding:9px}nav button{padding:7px}.wide .row{gap:5px}.hero>div{max-width:100%}}
+.posSlot{position:relative;display:flow-root}.layerTip{position:absolute;inset:10px 0;display:flex;align-items:center;background:#e8efe7;padding:12px;border-radius:10px}.palette{overflow-anchor:none}.palette button{max-width:100%;overflow-wrap:anywhere}.mapbox{overflow-anchor:none}.palette .field{margin:6px 0}.palette .opt{padding:5px 9px;min-height:38px}.palette select{max-width:100%}#savePanel{overflow-wrap:anywhere}</style></head>
+<body><header><div class="between"><div class="row"><svg viewBox="0 0 40 40" class="logo"><rect width="40" height="40" rx="12" fill="#11594e"/><path d="M7 28Q33 28 24 21T18 11" fill="none" stroke="#f4f4e3" stroke-width="2.5" stroke-linecap="round"/><circle cx="19" cy="10" r="4" fill="#ffce76"/><circle cx="8" cy="28" r="2.8" fill="#fff"/></svg><b>行迹</b><span class="muted">龙湖古寨 · 数据管理</span></div><nav id="nav"></nav></div></header>
+<div id="alert" hidden class="topmsg" role="alert"></div><main><div id="view"></div>
+</main><script src="config.js"></script><script src="submit.js"></script><script>
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[<>"'&]/g,c=>`&#${c.charCodeAt(0)};`),uid=()=>crypto.randomUUID(),now=()=>new Date().toISOString(),date=t=>new Date(t).toLocaleString('zh-CN',{hour12:false}),num=n=>String(n).padStart(2,'0'),cloud='',B=(label,fn,c='')=>`<button class="${c}" onclick="${esc(fn)}">${label}</button>`,P=(l,f)=>B(l,f,'primary'),row=(...a)=>`<div class="row">${a.join('')}</div>`,foot=(...a)=>`<div class="bottom">${a.join('')}</div>`,note=t=>`<div class="note">${t}</div>`,steps=['调研台','准备','身份','自主列举','逐项追问','短问卷','空间标注','访谈','核对'],tag=t=>`<div class="tag">${t}</div>`,details=(t,v,open=false)=>`<details class="section" ${open?'open':''}><summary>${t}</summary>${v}</details>`
+document.querySelector('header').insertAdjacentHTML('afterend','<div id="sync" class="status"></div>')
+let db,doc={rows:[],maps:[],base:''},r,step=0,trial=false,readonly=false,busy=false,timer,changed=0,saved=0,ix=0,archiveMode=false,layer='',tool='点位',all=true,im=null,showBase=true
+const resident=()=>r.role==='龙湖古寨当地人',tour=()=>r.role?.endsWith('游客'),status=t=>$('sync').textContent=t,warn=t=>{$('alert').hidden=!t;$('alert').textContent=t}
+function elapsed(x){let s=Math.floor((Date.parse(x.end||now())-Date.parse(x.start))/1000);return Math.floor(s/60)+'分'+s%60+'秒'}
+const paper=()=>doc.maps.find(m=>m.key===r.paper)||(doc.removed?.[r.paper]?.map?{...doc.removed[r.paper],name:'原底图已删'}:null)||{w:1600,h:1100,name:'空白纸'},objLayer=k=>/^c\d+$/.test(k),moveLayer=k=>/^[op]\d+$/.test(k)
+function tables(a){
+const table=(name,head,fn)=>[name,head.split('|'),a.flatMap(x=>fn(x).map(z=>[x.id,...z]))],simple=(name,head,fields,filter=()=>true)=>table(name,head,x=>filter(x)?[fields.split(' ').map(k=>x[k])]:[])
+let base=k=>doc.maps.find(m=>m.key===k)?.name||(k?'本机底图':'空白纸')
+return [
+table('01 受访者基本信息表','编号|身份|年龄|游览阶段|调查地点|开始时间|结束时间|调查方式|模式|备注|身份补充|先画后补|记录识别码|冲突原编号',x=>[[x.role,x.age,x.visitStage,x.site,date(x.start),x.end?date(x.end):'',x.way,x.trial?'试填':'正式',x.memo,x.uncertain,x.quick?'是':'否',x.key,x.conflict]]),
+table('02 自主列举原始表','编号|景观序号|原始回答|来源|锁定时间|初次空答|补充空答|先画后补',x=>(x.cards.length?x.cards:[{}]).map((c,i)=>[c.name?num(i+1):'',c.name,c.phase,x.lock,x.empty,x.none,x.quick?'是':'否'])),
+table('03 景观认知明细表','编号|景观序号|原始回答|认知特征|特征状态|具体称谓|位置|其他特征|认知原因|原因状态|接触方式|接触状态|信息来源|来源分类|其他来源|来源状态|追问新增|填写状态',x=>x.cards.map((c,i)=>[num(i+1),c.name,c.desc,c.descS,c.detail0,c.detail1,c.detail2,c.why,c.whyS,c.contact,c.contactS,c.origin,c.kind,c.other,c.originS,c.adds,c.done?'已完成':'未完成'])),
+simple('04 游客游览经历表','编号|游览次数|游览时间|信息获取渠道|其他','visits duration channels channelOther',x=>x.role?.endsWith('游客')),
+simple('05 当地人生活经历表','编号|居民类型|其他','type typeOther',x=>x.role==='龙湖古寨当地人'),
+table('06 景观空间定位表','编号|景观序号|来源|原话|定位确定程度|具体描述|空间位置|补充|底图|底图标识|类型|归一化坐标|绘制方式|定位辅助',x=>[...x.cards,...x.more].flatMap((c,i)=>{let j=i-x.cards.length,k=j<0?'c'+i:'n'+j,s=x.ink.filter(t=>t.l===k);return (s.length?s:[null]).map(t=>[j<0?num(i+1):'M'+num(j+1),c.phase||'地图辅助新增',c.name,x['pos'+k],c.desc,c.pos,c.note,t?base(t.b):'',t?.b,t?.t,t?JSON.stringify(t.p):'',x.method,x.help])})),
+table('07 路径及范围数据','编号|图层|底图|底图标识|类型|归一化坐标|入口|经过|结束|记不清|年代及阶段|变化对象|变化时间|变化过程|来源|绘制方式|定位辅助|备注',x=>{let s=x.ink.filter(t=>!objLayer(t.l)&&!/^n\d+$/.test(t.l));x.moves.forEach((m,i)=>{if(!s.some(t=>moveLayer(t.l)&&+t.l.slice(1)===i))s.push({l:'o'+i})});return (s.length?s:[{}]).map(t=>{let m=moveLayer(t.l)?x.moves[+t.l.slice(1)]:null;return [({free:'自由绘制',ref:'基础参照',extent:'现状范围',past:'历史范围',entry:'入口',exit:'结束',via:'经过',route:'游览路线',daily:'日常路径',unclear:'不确定路段'})[t.l]||(m?t.l.startsWith('o')?'原有位置':'现状位置':''),t.p?base(t.b):'',t.b,t.t,JSON.stringify(t.p),x.entry,x.via,x.exit,x.forgot,x.era,m?.name,m?.x0,m?.x1,m?.x2,x.method,x.help,x.mapNote]})}),
+simple('08 延伸访谈表','编号|地方特色|变化|以前|现在|时间|位置|来源|文化信息需求|保护意愿|新增对象|地方称谓|历史记忆|空间关系|其他','unique change before after when where how need protect newInfo localName memory relation otherInfo'),
+table('09 数据质量表','编号|干扰|首项独立|重复|完整程度|备注|时长含暂停|追问完成|列举总数|先画后补|年龄待核查',x=>[[x.quality,x.first,x.duplicate,x.complete,x.notes,elapsed(x),x.cards.filter(c=>c.done).length,x.cards.length,x.quick?'是':'否',x.age==='18岁以下'?'是':'']])]
+}
+function download(name,b){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function zip(files,mime='application/zip'){
+ const enc=new TextEncoder(),parts=[],central=[]
+ const header=(...args)=>{let b=[];for(let [n,v] of args)for(let i=0;i<n;i++)b.push(v>>>(8*i)&255);return new Uint8Array(b)}
+ let off=0,size=0
+ for(let [key,str] of files){
+ let name=enc.encode(key),data=enc.encode(str),crc=-1
+ for(let b of data){crc^=b;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ const attr=[[2,20],[2,2048],[2,0],[2,0],[2,33],[4,~crc],[4,data.length],[4,data.length],[2,name.length],[2,0]]
+ let local=header([4,0x04034b50],...attr),cd=header([4,0x02014b50],[2,20],...attr,[2,0],[2,0],[2,0],[4,0],[4,off])
+ parts.push(local,name,data);central.push(cd,name);off+=local.length+name.length+data.length;size+=cd.length+name.length
+ }
+ return new Blob([...parts,...central,header([4,0x06054b50],[4,0],[2,files.length],[2,files.length],[4,size],[4,off],[2,0])],{type:mime})
+}
+const flat=v=>Array.isArray(v)?v.join('｜'):String(v??'')
+function csvText([l,h,a]){return '\ufeff'+[h,...a].map(row=>row.map(v=>{let t=flat(v);return '"'+(/^\s*[=+@-]/.test(t)?"'":'')+t.replaceAll('"','""')+'"'}).join(',')).join('\r\n')}
+function workbook(t){
+ let root='http://schemas.openxmlformats.org/',sheet=root+'spreadsheetml/2006/main',rel=root+'officeDocument/2006/relationships',rels=root+'package/2006/relationships',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+ let files=[],names='',links='',types=''
+ t.forEach(([l,h,a],i)=>{
+ let n=i+1,name='worksheets/sheet'+n+'.xml'
+ names+=`<sheet name="${l}" sheetId="${n}" r:id="rId${n}"/>`
+ links+=`<Relationship Id="rId${n}" Type="${rel}/worksheet" Target="${name}"/>`
+ types+=`<Override PartName="/xl/${name}" ContentType="${mime}worksheet+xml"/>`
+ let rows=[h,...a].map((row,j)=>`<row r="${j+1}">`+row.map((v,k)=>{
+ let s=flat(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')
+ if(s.length>32767)throw Error('单元格超过 Excel 字数限制，请改用 CSV 压缩包。')
+ return `<c r="${String.fromCharCode(65+k)}${j+1}" t="inlineStr"><is><t xml:space="preserve">${esc(s)}</t></is></c>`
+ }).join('')+'</row>').join('')
+ files.push(['xl/'+name,`<worksheet xmlns="${sheet}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="${h.length}" width="24" customWidth="1"/></cols><sheetData>${rows}</sheetData><autoFilter ref="A1:${String.fromCharCode(64+h.length)}${a.length+1}"/></worksheet>`])
+ })
+ files.push(['_rels/.rels',`<Relationships xmlns="${rels}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],['xl/workbook.xml',`<workbook xmlns="${sheet}" xmlns:r="${rel}"><sheets>${names}</sheets></workbook>`],['xl/_rels/workbook.xml.rels',`<Relationships xmlns="${rels}">${links}</Relationships>`],['[Content_Types].xml',`<Types xmlns="${root}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${mime}sheet.main+xml"/>${types}</Types>`])
+ return zip(files,mime+'sheet')
+}
+let token='', records=[]
+async function api(path,method='GET',body){
+ let res=await fetch(projectURL+path,{method,headers:{apikey:publicKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='DELETE'?{Prefer:'return=representation'}:{})},body:body&&JSON.stringify(body),cache:'no-store'})
+ if(!res.ok)throw Error()
+ return res.json()
+}
+async function signIn(e){
+ e.preventDefault();warn('');if(!configured)return warn('尚未配置数据库。')
+ try{
+ let user=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value.trim(),password:$('pw').value})
+ $('pw').value=''
+ token=user.access_token
+ if(!token||!(await api('/rest/v1/lh_admins?select=user_id')).length)throw Error()
+ await reload()
+ }catch{token='';warn('请检查管理员账号、授权名单或网络。')}
+}
+async function reload(){
+ try{
+ let all=[],last=0
+ for(;;){
+ let chunk=await api('/rest/v1/lh_answers?select=*&order=seq.asc&limit=100&seq=gt.'+last)
+ if(!chunk.length)break
+ all.push(...chunk);last=chunk.at(-1).seq
+ }
+ records=all.map(({seq,received_at,channel,payload:x})=>{
+ const prefix=x.role==='龙湖古寨当地人'?'R':String(x.role).endsWith('游客')?'T':'U'
+ return {...x,id:prefix+String(seq).padStart(3,'0'),channel,seq,received_at,site:(channel==='guest'?'游客自填':'现场访谈')+' · '+String(x.site||'')}
+ })
+ warn('')
+ $('view').innerHTML='<section class="card"><h2>已收 '+records.length+' 份 · 现场 '+records.filter(x=>x.channel==='team').length+' 份</h2>'+row(B('刷新','reload()'),P('导出九张表','excel()'),B('原始 JSON','rawExport()'),B('退出','location.reload()'))+records.slice().reverse().map(x=>details(esc(x.id+'　'+x.site+'　'+date(x.received_at)),'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(x,null,2))+'</pre>'+B('删除此答卷','removeOne('+Number(x.seq)+')','warn'))).join('')+'</section>'
+ }catch{warn('读取失败，请刷新页面并重新登录。')}
+}
+function rawExport(){download('答卷原始记录.json',new Blob([JSON.stringify(records)],{type:'application/json'}))}
+function excel(){
+ try{download('龙湖古寨调研.xlsx',workbook(tables(records)))}catch{warn('表格生成失败，请先备份原始 JSON，并检查异常字段。')}
+}
+async function removeOne(id){
+ if(!confirm('将永久删除云端序号 '+id+' 的答卷，确定已备份并继续？'))return
+ try{if((await api('/rest/v1/lh_answers?seq=eq.'+id,'DELETE')).length!==1)throw Error();await reload()}catch{warn('删除未确认，请刷新核对。')}
+}
+$('view').innerHTML='<form class="card" onsubmit="signIn(event)"><h2>调研数据管理</h2><label>管理员邮箱<input type="email" autocomplete="username" required id="email"></label><label>密码<input type="password" autocomplete="current-password" required id="pw"></label><p><button class="primary">登录查看</button></p></form>'
+</script></body></html>
