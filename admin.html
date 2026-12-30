@@ -60,6 +60,63 @@ function workbook(t){
  files.push(['_rels/.rels',`<Relationships xmlns="${rels}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],['xl/workbook.xml',`<workbook xmlns="${sheet}" xmlns:r="${rel}"><sheets>${names}</sheets></workbook>`],['xl/_rels/workbook.xml.rels',`<Relationships xmlns="${rels}">${links}</Relationships>`],['[Content_Types].xml',`<Types xmlns="${root}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${mime}sheet.main+xml"/>${types}</Types>`])
  return zip(files,mime+'sheet')
 }
+async function decodeMap(f){
+ let a=new Image(),url=URL.createObjectURL(f)
+ try{await new Promise((ok,no)=>{a.onload=ok;a.onerror=()=>no(Error('图片无法解码，请用电脑生成轻量版'));a.src=url})
+ a.close=()=>{a.removeAttribute('src');URL.revokeObjectURL(url)};return a
+ }catch(e){URL.revokeObjectURL(url);throw e}
+}
+async function reduce(f,force=false){
+ let a=await decodeMap(f)
+ try{
+ let w=a.naturalWidth,h=a.naturalHeight
+ if(!force&&Math.max(w,h)<=3000&&f.size<3500000)return {f,w,h}
+ let c=document.createElement('canvas'),s=Math.min(1,2560/Math.max(w,h))
+ c.width=Math.round(w*s);c.height=Math.round(h*s)
+ try{let g=c.getContext('2d');g.drawImage(a,0,0,c.width,c.height)
+ let b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9))
+ if(!b)throw Error('缩图失败，请在电脑端生成轻量版')
+ return {f:b,w:c.width,h:c.height}
+ }finally{c.width=c.height=1}
+ }finally{a.close()}
+}
+function mapPanel(){return '<section class="card"><h2>游客卫星底图</h2><p>仅发布你有权公开的无标注图片。发布后，任何人都可以查看和下载压缩图。原图请自行保留。</p><div id="mapStatus" role="status"></div><img id="preview" style="max-width:100%;max-height:200px;display:block;margin:10px auto" alt=""><label class="pick">选择图片<input hidden style="display:none" type="file" accept="image/png,image/jpeg,image/webp" onchange="prepareMap(this.files[0])"></label> <button id="publish" disabled onclick="publishMap()">发布到游客端</button> <button onclick="unpublish()">撤下底图</button></section>'}
+let selected=null
+async function mapStatus(){
+ selected=null
+ try{
+ let [m]=await api('/rest/v1/lh_guest_map?id=eq.1&select=*')
+ if(selected||!$('mapStatus'))return
+ $('mapStatus').textContent=m?'已发布 · '+m.w+' × '+m.h+' · '+m.version:'尚未发布'
+ if(m)$('preview').src=m.image
+ else $('preview').removeAttribute('src')
+ }catch{if($('mapStatus'))$('mapStatus').textContent='读取失败，请刷新'}
+}
+async function prepareMap(f){
+ if(!f)return
+ selected=null;$('publish').disabled=true;$('mapStatus').textContent='正在压缩图片…'
+ try{
+ const {w,h,f:blob}=await reduce(f,true)
+ const image=await new Promise((ok,no)=>{let a=new FileReader();a.onload=()=>ok(a.result);a.onerror=no;a.readAsDataURL(blob)})
+ if(image.length>=5500000)throw Error()
+ selected={id:1,image,w,h,version:uid()}
+ $('preview').src=image;$('mapStatus').textContent='待发布 · '+w+' × '+h
+ $('publish').disabled=false
+ }catch{$('mapStatus').textContent='无法处理，请尝试较小的 JPG 图片。'}
+}
+async function publishMap(){
+ if(!selected||!confirm('确认公开此图并替换现有游客底图？旧版底图请先另存。'))return
+ try{
+ $('publish').disabled=true
+ const res=await fetch(projectURL+'/rest/v1/lh_guest_map?on_conflict=id',{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+token,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(selected)})
+ if(!res.ok)throw Error()
+ await mapStatus()
+ }catch{$('mapStatus').textContent='发布失败，请重新登录后重试';$('publish').disabled=false}
+}
+async function unpublish(){
+ if(!confirm('撤下当前公开底图？答卷中的绘图坐标将保留。'))return
+ try{await api('/rest/v1/lh_guest_map?id=eq.1','DELETE');$('publish').disabled=true;await mapStatus()}catch{warn('未确认撤下，请刷新')}
+}
 let token='', records=[]
 async function api(path,method='GET',body){
  let res=await fetch(projectURL+path,{method,headers:{apikey:publicKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='DELETE'?{Prefer:'return=representation'}:{})},body:body&&JSON.stringify(body),cache:'no-store'})
@@ -86,15 +143,16 @@ async function reload(){
  }
  records=all.map(({seq,received_at,channel,payload:x})=>{
  const prefix=x.role==='龙湖古寨当地人'?'R':String(x.role).endsWith('游客')?'T':'U'
- return {...x,id:prefix+String(seq).padStart(3,'0'),channel,seq,received_at,site:(channel==='guest'?'游客自填':'现场访谈')+' · '+String(x.site||'')}
+ return {...x,id:(x.demo?'TEST':prefix)+String(seq).padStart(3,'0'),channel,seq,received_at,site:(channel==='guest'?'游客自填':'现场访谈')+' · '+String(x.site||'')}
  })
  warn('')
- $('view').innerHTML='<section class="card"><h2>已收 '+records.length+' 份 · 现场 '+records.filter(x=>x.channel==='team').length+' 份</h2>'+row(B('刷新','reload()'),P('导出九张表','excel()'),B('原始 JSON','rawExport()'),B('退出','location.reload()'))+records.slice().reverse().map(x=>details(esc(x.id+'　'+x.site+'　'+date(x.received_at)),'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(x,null,2))+'</pre>'+B('删除此答卷','removeOne('+Number(x.seq)+')','warn'))).join('')+'</section>'
+ doc.maps=records.filter(x=>x.channel==='guest').flatMap(x=>(x.ink||[]).filter(s=>s.b).map(s=>({key:s.b,name:'游客卫星图'})))
+ $('view').innerHTML='<section class="card"><h2>已收 '+records.length+' 份 · 现场 '+records.filter(x=>x.channel==='team').length+' 份</h2>'+row(B('刷新','reload()'),P('导出正式九张表','excel()'),B('仅导出测试','excel(true)'),B('原始 JSON','rawExport()'),B('退出','location.reload()'))+note('测试答卷 '+records.filter(x=>x.demo).length+' 份，正式导出自动排除。')+records.slice().reverse().map(x=>details(esc(x.id+'　'+x.site+'　'+date(x.received_at)),'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(x,null,2))+'</pre>'+B('删除此答卷','removeOne('+Number(x.seq)+')','warn'))).join('')+'</section>'+mapPanel();mapStatus()
  }catch{warn('读取失败，请刷新页面并重新登录。')}
 }
 function rawExport(){download('答卷原始记录.json',new Blob([JSON.stringify(records)],{type:'application/json'}))}
-function excel(){
- try{download('龙湖古寨调研.xlsx',workbook(tables(records)))}catch{warn('表格生成失败，请先备份原始 JSON，并检查异常字段。')}
+function excel(demo=false){
+ try{download((demo?'测试_':'正式_')+'龙湖古寨调研.xlsx',workbook(tables(records.filter(x=>!!x.demo===demo))))}catch{warn('表格生成失败，请先备份原始 JSON，并检查异常字段。')}
 }
 async function removeOne(id){
  if(!confirm('将永久删除云端序号 '+id+' 的答卷，确定已备份并继续？'))return
